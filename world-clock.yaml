@@ -169,7 +169,7 @@ binary_sensor:
     id: button_1
     name: Button 1
     pin:
-      number: GPI25
+      number: GPIO25
       mode:
         input: true
         pullup: true
