@@ -1,9 +1,10 @@
 # HU-058 WiFi Clock - ESPHome on an ESP32-C3 Super Mini, by 3ATIVE.
+# Converted to use an ESP32 by Sensurround Q. Catgirl
 # Based on misterblack1's original: https://github.com/misterblack1/HU-058_ESPHome
 
 substitutions:
-  name: wifi-clock
-  friendly_name: WiFi Clock
+  name: wifi-clock-3
+  friendly_name: WiFi Clock 3
   bright_min: "1"
   bright_max: "50"
   temperature: sensor.bedroom_temperature
@@ -26,10 +27,13 @@ esphome:
           id(panel)->set_effect(ef == "Color Cycle" ? 1 : ef == "Flash" ? 2 : 0);
 
 esp32:
-  board: esp32-c3-devkitm-1
+  board: esp32doit-devkit-v1
+  variant: ESP32
   framework:
-    type: arduino
-
+    type: esp-idf
+    advanced:
+      include_builtin_idf_components:
+        - esp_driver_gptimer
 external_components:
   - source:
       type: local
@@ -138,21 +142,21 @@ captive_portal:
 
 aip33628:
   id: panel
-  clk_pin: GPIO4
-  data_pin: GPIO5
-  clk2_pin: GPIO6
-  data2_pin: GPIO7
+  clk_pin: GPIO18
+  data_pin: GPIO23
+  clk2_pin: GPIO19
+  data2_pin: GPIO22
   time_id: ha_time
-  twelve_hour: true   # First boot defaults, the switches own these after
+  twelve_hour: true
   blink_colon: true
-  max_current: 15     # 0 to 15, lower runs the drivers cooler
+  max_current: 15
 
 binary_sensor:
   - platform: gpio
     id: button_1
     name: Button 1
     pin:
-      number: GPIO3
+      number: GPIO25
       mode:
         input: true
         pullup: true
@@ -164,7 +168,7 @@ binary_sensor:
     id: button_2
     name: Button 2
     pin:
-      number: GPIO10
+      number: GPIO26
       mode:
         input: true
         pullup: true
@@ -387,7 +391,7 @@ sensor:
 
   - platform: adc
     id: ldr_voltage
-    pin: GPIO1
+    pin: GPIO34
     attenuation: 12db
     update_interval: 2s
     internal: true

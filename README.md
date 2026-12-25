@@ -1,5 +1,5 @@
 # ⏰ HU-058 WiFi Clock
-Hack this [RGB 7-segment clock kit](https://s.click.aliexpress.com/e/_c4nzAME1) into a smart Home Assistant clock, with ESPHome and an ESP32-C3 Super Mini.
+Hack this [RGB 7-segment clock kit](https://s.click.aliexpress.com/e/_c4nzAME1) into a smart Home Assistant clock, with ESPHome and a generic ESP32.
 
 <div align="center">
   <img src="images/clock-kit-photo.jpg" alt="HU-058 WiFi Clock"/>
@@ -25,16 +25,13 @@ A big thank you to **misterblack1** for his original project - his work inspired
 
 ## Parts List:
 - HU-058 RGB Clock Kit: [AliExpress](https://s.click.aliexpress.com/e/_c4nzAME1)
-- ESP32-C3 Super Mini: [AliExpress](https://s.click.aliexpress.com/e/_c2xh5dyV)
-- USB-C panel socket: [Amazon](https://link.amazon/B03ckRlzv)
-- Everything else I use: [Amazon Shop](https://amzn.to/3uRw8fi)
-###### *As an Amazon Associate I earn from qualifying purchases. Some of these are affiliate links. Using them ⇈ provides monetary support at no extra cost to you. Thank you for using them💖
+- ESP32: [ANYWHERE!]
 
 ## 🔌 Wiring
-ESP32-C3 Super Mini to the clock's MCU socket (8051 removed), plus the LDR divider. Wire colours match the video.
+ESP32 to the clock's MCU socket (8051 removed), plus the LDR divider. Wire colours match the video.
 
 <div align="center">
-  <img src="images/clock-wiring.svg" alt="HU-058 WiFi Clock wiring diagram"/>
+  <img src="images/clock-wiring.png" alt="HU-058 WiFi Clock wiring diagram"/>
 </div>
 
 ## *Code-y Bits*
